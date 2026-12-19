@@ -90,6 +90,151 @@
     return best;
   }
 
+  /* ============================================================
+     LEARNING PATH（學習路徑）
+     ============================================================ */
+  function readState(ids) {
+    var n = 0;
+    ids.forEach(function (id) { if (S.read[id]) n++; });
+    return { done: n === ids.length, txt: n === ids.length ? '已讀完' : '已讀 ' + n + ' / ' + ids.length + ' 頁' };
+  }
+  function bestSession(fn) {
+    var best = null;
+    S.sessions.forEach(function (s) {
+      if (!s.total || s.total < 8 || !fn(s)) return;
+      var pct = Math.round(100 * s.correct / s.total);
+      if (!best || pct > best.pct) best = { pct: pct, correct: s.correct, total: s.total };
+    });
+    return best;
+  }
+  function sessionState(fn) {
+    var b = bestSession(fn);
+    if (!b) return { done: false, txt: '還沒刷過' };
+    return { done: b.pct >= 80, txt: '最佳 ' + b.pct + '%（' + b.correct + '/' + b.total + '）' + (b.pct >= 80 ? '' : ' · 再刷一次，目標 80%') };
+  }
+
+  var PHASES = {
+    1: ['PHASE 01', '暖身：先看老師洩題', '不用先讀完課本，先把老師念過的 16 組選項弄懂。'],
+    2: ['PHASE 02', 'Unit 7：Cities and Communities', '城市字彙 → 片語動詞兩頁 → 課文 → 刷 Unit 7 題庫。'],
+    3: ['PHASE 03', 'Unit 8：Lifestyle Choices', '食物字彙 → will 預測＋第一條件句 → 課文 → 刷 Unit 8 題庫。'],
+    4: ['PHASE 04', '總複習：單字、模考、錯題', '單字卡衝到 60 張、做一回 40 題模考、把錯題本清到 0。']
+  };
+
+  var PATH = [
+    { phase: 1, title: '讀「老師 12/19 洩題：16 組選項全解析」', note: '先知道考卷長什麼樣：16 組選項、每組在考什麼、哪幾個是陷阱。', href: '#/learn/teacher',
+      state: function () { return readState(['teacher']); } },
+    { phase: 1, title: '刷 ★ 老師洩題 20 題（目標 80%）', note: '答錯馬上看中文解析；答錯的會自動進錯題本。', href: '#/quiz/star',
+      state: function () { return sessionState(function (s) { return s.cat === 'star'; }); } },
+    { phase: 2, title: '讀 7A 城市字彙', note: 'residential area／bustling／serene 這組字與形容詞。', href: '#/learn/s7a',
+      state: function () { return readState(['s7a']); } },
+    { phase: 2, title: '讀 7B 片語動詞：非可分離 ＋ 可分離', note: '兩頁一起讀：fit in／grow up；turn it down 代名詞放中間。', href: '#/learn/s7b1',
+      state: function () { return readState(['s7b1', 's7b2']); } },
+    { phase: 2, title: '讀 7C–7F ＋ Career Skills 3', note: '城市問題、Planting Seeds、創意解方、城市指南、批判性思考。', href: '#/learn/s7c',
+      state: function () { return readState(['s7c', 's7d', 's7ef', 'cs3']); } },
+    { phase: 2, title: '刷 Unit 7 題庫 20 題（目標 80%）', note: '把 7A–7F 的字彙、片語與課文理解跑一遍。', href: '#/quiz/unit7',
+      state: function () { return sessionState(function (s) { return s.unit === '7' && s.cat !== 'star'; }); } },
+    { phase: 3, title: '讀 8A 食物字彙', note: 'dairy／grain／salty／balanced／steam／boil／bake／fry。', href: '#/learn/s8a',
+      state: function () { return readState(['s8a']); } },
+    { phase: 3, title: '讀 8B will 預測 ＋ 第一條件句', note: '老師洩題的 will ease／launches／will cancel 都在這兩頁。', href: '#/learn/s8b1',
+      state: function () { return readState(['s8b1', 's8b2']); } },
+    { phase: 3, title: '讀 8C–8F', note: '氣候行動（冰箱風水）、昆蟲蛋白、碳足跡、正式郵件。', href: '#/learn/s8c',
+      state: function () { return readState(['s8c', 's8d', 's8e', 's8f']); } },
+    { phase: 3, title: '刷 Unit 8 題庫 20 題（目標 80%）', note: '字彙、條件句、字族與課文理解。', href: '#/quiz/unit8',
+      state: function () { return sessionState(function (s) { return s.unit === '8' && s.cat !== 'star'; }); } },
+    { phase: 4, title: '單字卡看過 60 張', note: '用「全部」牌堆翻，忘了按忘了，隔天它會再出現。', href: '#/cards',
+      state: function () { var cs = cardStats(); return { done: cs.seen >= 60, txt: '已看過 ' + cs.seen + ' / ' + cs.total + ' 張' }; } },
+    { phase: 4, title: '完成一回 40 題模考（25 分鐘）', note: '交卷才看得到分數與全題解析。', href: '#/exam',
+      state: function () {
+        if (!S.exam.length) return { done: false, txt: '還沒考過' };
+        return { done: true, txt: '已考 ' + S.exam.length + ' 次 · 最佳 ' + bestExam() + '%' };
+      } },
+    { phase: 4, title: '清空錯題本', note: '答對兩次會自動移除；最後剩 0 題就代表你準備好了。', href: '#/me/wrong',
+      state: function () {
+        var n = wrongCount();
+        if (S.stats.answered < 20) return { done: false, txt: '先答至少 20 題才有意義' };
+        return { done: n === 0, txt: n === 0 ? '錯題 0 題' : '待處理 ' + n + ' 題' };
+      } }
+  ];
+
+  function pathStatus() {
+    var steps = PATH.map(function (st, i) {
+      var s = st.state();
+      return { i: i, done: !!s.done, txt: s.txt, st: st };
+    });
+    var done = steps.filter(function (x) { return x.done; }).length;
+    var next = steps.filter(function (x) { return !x.done; })[0] || null;
+    return { steps: steps, done: done, total: PATH.length, next: next, pct: Math.round(100 * done / PATH.length) };
+  }
+
+  function pathHeadHtml(p, title) {
+    var n = p.next;
+    var nextHtml;
+    if (n) {
+      nextHtml = '<div class="path-next">' +
+        '<div class="next-body"><div class="next-kicker">下一步 · STEP ' + pad(n.i + 1) + ' / ' + p.total + '</div>' +
+        '<div class="next-title">' + esc(n.st.title) + '</div>' +
+        '<div class="next-desc">' + esc(n.st.note) + '</div></div>' +
+        '<a class="btn primary lg" href="' + n.st.href + '">' + (n.i === 0 ? '開始第一步 →' : '繼續 →') + '</a>' +
+      '</div>';
+    } else {
+      nextHtml = '<div class="path-next all-done">' +
+        '<div class="next-body"><div class="next-kicker">ALL DONE</div>' +
+        '<div class="next-title">' + p.total + ' 步全部完成，可以去考試了。</div>' +
+        '<div class="next-desc">考前再做一回模考或把錯題本翻一遍，維持手感就好。</div></div>' +
+        '<a class="btn primary lg" href="#/exam">再模考一次 →</a></div>';
+    }
+    return '<div class="path-home-head"><div><div class="kicker mono">YOUR STUDY PATH</div><h2>' + (title || '學習路徑') + '</h2></div>' +
+        '<div class="path-count"><b>' + p.done + '</b> / ' + p.total + ' 步</div></div>' +
+      '<div class="prog big"><div class="prog-bar" style="width:' + p.pct + '%"></div></div>' +
+      nextHtml;
+  }
+
+  function pathSummaryHtml() {
+    var p = pathStatus();
+    var phases = [1, 2, 3, 4].map(function (ph) {
+      var arr = p.steps.filter(function (x) { return x.st.phase === ph; });
+      var d = arr.filter(function (x) { return x.done; }).length;
+      var cls = d === arr.length ? ' done' : (p.next && p.next.st.phase === ph ? ' cur' : '');
+      return '<a class="pm-phase' + cls + '" href="#/path"><span class="pm-k">P' + ph + '</span>' +
+        '<span class="pm-t">' + esc(PHASES[ph][1]) + '</span><b>' + d + '/' + arr.length + '</b></a>';
+    }).join('');
+    return '<section class="panel path-home">' +
+      pathHeadHtml(p) +
+      '<div class="pm-list">' + phases + '</div>' +
+      '<div class="path-more"><a class="btn" href="#/path">看完整 ' + p.total + ' 步路徑 →</a></div>' +
+      '</section>';
+  }
+
+  function renderPath() {
+    var p = pathStatus();
+    var blocks = [1, 2, 3, 4].map(function (ph) {
+      var arr = p.steps.filter(function (x) { return x.st.phase === ph; });
+      var d = arr.filter(function (x) { return x.done; }).length;
+      var rows = arr.map(function (x) {
+        var cls = 'step' + (x.done ? ' done' : (p.next && p.next.i === x.i ? ' next' : ''));
+        return '<div class="' + cls + '">' +
+          '<span class="step-num">' + (x.done ? '✓' : pad(x.i + 1)) + '</span>' +
+          '<div class="step-body"><div class="step-title">' + esc(x.st.title) + '</div>' +
+          '<div class="step-note">' + esc(x.st.note) + '</div>' +
+          '<div class="step-state">' + esc(x.txt) + '</div></div>' +
+          '<a class="btn sm' + (x.done ? '' : (p.next && p.next.i === x.i ? ' primary' : '')) + '" href="' + x.st.href + '">' + (x.done ? '複習' : (p.next && p.next.i === x.i ? '開始 →' : '先做前面的')) + '</a>' +
+          '</div>';
+      }).join('');
+      return '<section class="phase' + (d === arr.length ? ' done' : '') + '">' +
+        '<div class="phase-head"><span class="phase-num">' + PHASES[ph][0] + '</span>' +
+        '<div><h3>' + esc(PHASES[ph][1]) + '</h3><p>' + esc(PHASES[ph][2]) + '</p></div>' +
+        '<span class="phase-count">' + d + ' / ' + arr.length + '</span></div>' +
+        '<div class="steps">' + rows + '</div></section>';
+    }).join('');
+
+    V.innerHTML =
+      '<div class="block-title" style="margin-top:0"><span class="kicker">STUDY PATH</span><h2>學習路徑</h2><span class="rule"></span></div>' +
+      '<p class="lede">照順序做，每一步會自動打勾：<b>讀完教材</b>、<b>刷題正確率 ≥ 80%</b>、<b>單字卡看過 60 張</b>、<b>模考交卷</b>、<b>錯題清到 0</b>。不用想現在該做什麼，看「下一步」就好。</p>' +
+      '<div class="panel path-home">' + pathHeadHtml(p, '目前進度') + '</div>' +
+      '<div class="path-phases">' + blocks + '</div>' +
+      '<div class="lesson-nav"><a class="btn" href="#/">← 回首頁</a><span class="mono" style="font-size:11.5px;color:var(--muted)">進度存在這台裝置 · 做完一步回首頁就會看到下一步</span><a class="btn accent" href="#/quiz/star">直接刷 ★ 老師洩題 →</a></div>';
+  }
+
   /* ---------------- countdown ---------------- */
   function countdownParts() {
     var now = Date.now();
@@ -151,9 +296,9 @@
           '</h1>' +
           '<p class="hero-lede">範圍就這兩個單元：<b>Unit 7 Cities and Communities</b>、<b>Unit 8 Lifestyle Choices</b>。先把老師上課念的 <b>16 組選項</b>讀熟（那幾乎就是考卷），再用單字卡、刷題、40 題模考把錯的補到零。</p>' +
           '<div class="cta-row">' +
-            '<button class="btn primary lg" data-go="#/quiz/star">★ 先刷老師洩題</button>' +
+            '<a class="btn primary lg" href="#/path">從學習路徑開始 →</a>' +
+            '<button class="btn lg" data-go="#/quiz/star">★ 先刷老師洩題</button>' +
             '<a class="btn lg" href="#/learn/teacher">讀 16 組選項解析</a>' +
-            '<a class="btn lg" href="#/cards">練單字卡</a>' +
           '</div>' +
         '</div>' +
         '<aside class="hero-side">' +
@@ -170,19 +315,14 @@
         '</aside>' +
       '</section>' +
 
+      pathSummaryHtml() +
+
       '<section class="stats">' +
         '<div class="stat"><div class="stat-num">' + (acc === null ? '—' : acc + '<small>%</small>') + '</div><div class="stat-label">刷題正確率</div></div>' +
         '<div class="stat"><div class="stat-num">' + S.stats.answered + '</div><div class="stat-label">累計答題數</div></div>' +
         '<div class="stat"><div class="stat-num">' + cs.mastered + '<small>/' + cs.total + '</small></div><div class="stat-label">單字已掌握</div></div>' +
         '<div class="stat"><div class="stat-num">' + (be === null ? '—' : be + '<small>%</small>') + '</div><div class="stat-label">模考最佳成績</div></div>' +
       '</section>' +
-
-      '<div class="block-title"><span class="kicker">THREE ROUTES</span><h2>三條路，照順序走</h2><span class="rule"></span></div>' +
-      '<div class="paths">' +
-        '<a class="path" href="#/learn/teacher"><span class="path-num">01</span><h3 class="path-h">讀教材</h3><p class="path-p">' + AE.sections.length + ' 頁重點：16 組洩題選項、片語動詞分成「不可分／可分」、will 預測、第一條件句、字族表、Critical Thinking，全部附例句與陷阱。</p><span class="path-go">開始讀 →</span></a>' +
-        '<a class="path" href="#/quiz/star"><span class="path-num">02</span><h3 class="path-h">刷題</h3><p class="path-p">' + AE.quiz.length + ' 題選擇題（★ 老師洩題 ' + AE.quiz.filter(function (q) { return q.star; }).length + ' 題）。答錯馬上看中文解析，答錯的自動進錯題本。</p><span class="path-go">開始刷 →</span></a>' +
-        '<a class="path" href="#/exam"><span class="path-num">03</span><h3 class="path-h">模考</h3><p class="path-p">40 題、計時 25 分鐘、交卷才對答案。題目從老師洩題＋兩個單元隨機抽，考前一定要做兩輪，錯的回去刷到零。</p><span class="path-go">進考場 →</span></a>' +
-      '</div>' +
 
       '<div class="block-title"><span class="kicker">THE TEACHER\'S LIST</span><h2>老師 12/19 念的 16 組選項</h2><span class="rule"></span></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px">' + groupChips + '</div>' +
@@ -651,6 +791,7 @@
               (wrongItems.length ? '<button class="btn primary sm" id="redoWrong">重練答錯的 ' + wrongItems.length + ' 題</button>' : '') +
               '<button class="btn sm" id="againBtn">用同樣條件再一輪</button>' +
               '<button class="btn sm" id="toSetup">換範圍</button>' +
+              '<a class="btn sm accent" href="#/path">學習路徑 →</a>' +
               '<a class="btn sm" href="#/exam">去模考 →</a>' +
             '</div>' +
           '</div>' +
@@ -832,6 +973,7 @@
             '<div style="margin-top:12px" class="res-actions">' +
               '<button class="btn primary sm" id="examAgain">再考一次</button>' +
               '<button class="btn sm" id="retryWrong">重練錯的 ' + (total - correct) + ' 題</button>' +
+              '<a class="btn sm accent" href="#/path">回學習路徑 →</a>' +
               '<a class="btn sm" href="#/me">看模考紀錄</a>' +
             '</div>' +
           '</div>' +
@@ -978,7 +1120,8 @@
     clearTimers();
     var r = route();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (r.name === 'learn') { setNav('learn'); renderLearn(r.arg || 'teacher'); }
+    if (r.name === 'path') { setNav('path'); renderPath(); }
+    else if (r.name === 'learn') { setNav('learn'); renderLearn(r.arg || 'teacher'); }
     else if (r.name === 'cards') { setNav('cards'); renderCards(); }
     else if (r.name === 'quiz') {
       setNav('quiz');
@@ -1049,20 +1192,8 @@
     }
   });
 
-  /* theme */
-  function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
-  }
-  try {
-    var savedT = localStorage.getItem(THEME_KEY);
-    if (savedT === 'dark' || savedT === 'light') applyTheme(savedT);
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
-  } catch (e) {}
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(cur);
-  });
+  /* 固定淺色（使用者偏好米色紙張版面，不跟隨系統深色） */
+  document.documentElement.setAttribute('data-theme', 'light');
 
   /* ticker */
   (function () {
