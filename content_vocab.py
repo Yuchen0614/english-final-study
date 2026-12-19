@@ -222,6 +222,31 @@ VOCAB = [
     ("emit", "排放；發出", "v.", "師", "Factories emit large amounts of carbon dioxide.", "工廠排放大量二氧化碳。", True),
     ("reduce", "減少；降低", "v.", "師", "Turning off the lights can reduce your electricity bill.", "隨手關燈可以減少電費。", True),
     ("cut down on", "減少（攝取、使用）", "phr.", "師", "The doctor told him to cut down on sugar and take more exercise.", "醫生叫他少吃糖、多運動。", True),
+
+    # ---------------- Career Skills 3：Critical Thinking（課本 109–112 頁） ----------------
+    ("critical thinking", "批判性思考", "n.", "CS3", "Critical thinking means analyzing information and asking questions instead of just memorizing facts.", "批判性思考是分析資訊、提出問題，而不是死記事實。", False),
+    ("Socratic Method", "蘇格拉底法（用提問引導思考）", "n.", "CS3", "The Socratic Method involves asking questions like 'Why?' and 'What if?'.", "蘇格拉底法會問像「為什麼？」和「如果…呢？」這樣的問題。", False),
+    ("analyze", "分析", "v.", "CS3", "Critical thinkers analyze information before they make a decision.", "批判性思考者會先分析資訊再做決定。", False),
+    ("evaluate", "評估；評價", "v.", "CS3", "We need to evaluate the ideas before we choose the best one.", "我們需要先評估這些想法，再選出最好的。", False),
+    ("justify", "為…提供理由；證明…有理", "v.", "CS3", "Can you justify your opinion with evidence?", "你能用證據說明你的觀點嗎？", False),
+    ("memorize", "背誦；記住", "v.", "CS3", "Memorizing facts is not the same as thinking critically.", "背誦事實不等於批判性思考。", False),
+    ("multitask", "同時處理多件事", "v.", "CS3", "Learning how to multitask is useful, but it is not critical thinking.", "學會多工很有用，但那不是批判性思考。", False),
+    ("creative solution", "創意的解決方案", "n.", "CS3", "Critical thinking helps us find creative solutions to problems.", "批判性思考幫我們找到問題的創意解方。", False),
+    ("relevant", "相關的", "adj.", "CS3", "Ask 'what' questions to gather information and decide what is relevant.", "問「什麼」的問題來蒐集資訊，並判斷哪些相關。", False),
+    ("viewpoint", "觀點；立場", "n.", "CS3", "Consider different viewpoints before you make a decision.", "做決定前要考慮不同觀點。", False),
+    ("informed decision", "明智的決定；有根據的決定", "n.", "CS3", "Make an informed decision based on logic and evidence.", "根據邏輯和證據做出明智的決定。", False),
+    ("evidence", "證據", "n.", "CS3", "Decide on the best course of action based on logic, evidence, and a deeper understanding.", "根據邏輯、證據和更深入的理解來決定最佳做法。", False),
+    ("pros and cons", "優缺點；利弊", "n.", "CS3", "Discuss the pros and cons of each idea in your group.", "在小組裡討論每個想法的優缺點。", False),
+    ("advantage", "優點；好處", "n.", "CS3", "One advantage of turning the space into a library is that everyone can use it.", "把空間改成圖書館的優點是每個人都能用。", False),
+    ("disadvantage", "缺點；不利", "n.", "CS3", "Another disadvantage of the plan is the high cost.", "這個計畫的另一個缺點是成本很高。", False),
+    ("drawback", "缺點；不利條件", "n.", "CS3", "The main drawback to this is the high cost.", "這件事的主要缺點是成本很高。", False),
+    ("downside", "缺點；不足之處", "n.", "CS3", "One downside is that the building needs a lot of repairs.", "一個缺點是這棟建築需要大量修繕。", False),
+    ("upside", "優點；好處", "n.", "CS3", "One upside is that the space will bring people together.", "一個好處是這個空間會把人聚在一起。", False),
+    ("in favor of", "贊成；支持", "phr.", "CS3", "Another argument in favor of the idea is that it is cheap.", "另一個支持這個想法的理由是它很便宜。", False),
+    ("shortage", "短缺", "n.", "CS3", "Imagine your city has a shortage of doctors.", "想像你的城市醫生短缺。", False),
+    ("resilience", "韌性；復原力", "n.", "CS3", "The unit footer lists problem-solving and resilience as key skills.", "這個單元的頁尾把解決問題和韌性列為關鍵能力。", False),
+    ("issue", "議題；問題", "n.", "CS3", "Ask 'what' questions to gather information on the issue.", "問「什麼」的問題來蒐集這個議題的資訊。", False),
+    ("course of action", "行動方案；做法", "n.", "CS3", "Decide on the best course of action.", "決定最佳行動方案。", False),
 ]
 
 # 詞族表（8D + 老師字彙延伸）

@@ -5,9 +5,9 @@ Advanced English 期末考（2026/12/21 週一 16:10–17:20）互動複習網�
 
 ## 內容
 
-- **教材 14 頁**：老師洩題 16 組選項解析、7A–7F、8A–8F 重點（表上圖下、例句、陷阱框）。
-- **單字卡 197 張**（43 張★老師洩題）：Leitner 盒 spaced repetition、發音（Web Speech API）、鍵盤 1/2/3。
-- **題庫 278 題**：單字 120／片語 47／文法 61／字族 24／課文理解 26；其中★老師洩題 68 題。
+- **教材 15 頁**：老師洩題 16 組選項解析、7A–7F、8A–8F 重點（表上圖下、例句、陷阱框）。
+- **單字卡 220 張**（43 張★老師洩題）：Leitner 盒 spaced repetition、發音（Web Speech API）、鍵盤 1/2/3。
+- **題庫 294 題**：單字 136／片語 47／文法 61／字族 24／課文理解 26；其中★老師洩題 68 題。
   選項順序在建置時打亂並讓正解平均分布在 A–D；答錯馬上看中文解析，答錯自動進錯題本，答對兩次自動移除。
 - **模考**：40 題（14 題★＋26 題單元題）、25 分鐘倒數、交卷後才有分數與全題解析。
 - **我的**：錯題本、模考紀錄、單字進度、備份／清除。
@@ -17,8 +17,8 @@ Advanced English 期末考（2026/12/21 週一 16:10–17:20）互動複習網�
 
 ```
 content_vocab.py     單字卡、詞族表、片語動詞表
-content_sections.py  教材 14 頁（blocks）
-content_quiz.py      題庫 278 題
+content_sections.py  教材 15 頁（blocks）
+content_quiz.py      題庫 294 題
 build.py             產生 js/data.js、index.html（版本字串自動更新）
 index.template.html  外殼
 assets/style.css     樣式

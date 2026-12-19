@@ -315,6 +315,49 @@ SECTIONS = [
         ],
     },
 
+    # ============================================================ CS3
+    {
+        "id": "cs3", "num": "CS3", "unit": "7", "title": "Career Skills 3：Critical Thinking",
+        "sub": "Exploring Career Skills · pros and cons", "star": False,
+        "aim": "課本 109–112 頁：批判性思考的 5 個面向、what／why／how 提問流程，以及討論優缺點的句型（One advantage is… / The main drawback to this is…）。",
+        "blocks": [
+            h("什麼是 critical thinking？"),
+            p("課本影片給的定義核心：<b>不是</b> memorizing facts、<b>不是</b> reacting based on emotions、<b>不是</b> learning how to multitask。批判性思考是下列五件事："),
+            tbl(["面向", "英文", "例句"], [
+                ["分析資訊", "analyze information", "analyze the information in the article"],
+                ["提出問題", "ask questions", "ask questions like 'Why?' and 'What if?'"],
+                ["評估想法", "evaluate ideas", "evaluate each person's idea"],
+                ["為觀點提供理由", "justify opinions", "justify your opinion with evidence"],
+                ["找創新解方", "find creative solutions", "find creative solutions to problems"],
+            ]),
+            h("Socratic Method（蘇格拉底法）"),
+            p("用<b>提問</b>引導思考，而不是直接給答案。影片問的是像 <b>「Why?」</b> 和 <b>「What if?」</b> 這種問題。"),
+            h("批判性思考模型（4 步流程）"),
+            tbl(["步驟", "做什麼"], [
+                ["1. Ask \"what\" questions", "to <b>gather information</b> on the issue; decide what is <b>relevant</b>（蒐集資訊、判斷哪些相關）"],
+                ["2. Ask \"why\" and \"how\" questions", "to connect with the topic on a deeper, more <b>personal</b> level（更深入、更個人地連結議題）"],
+                ["3. Explore solutions", "break the question or problem down into <b>smaller parts</b>; consider <b>different viewpoints</b> and possible solutions（拆成小問題、考慮不同觀點）"],
+                ["4. Make an informed decision", "decide on the best course of action based on logic, <b>evidence</b>, and a deeper understanding of the situation（根據邏輯、證據做明智決定）"],
+            ]),
+            h("Discussing pros and cons（討論優缺點）"),
+            tbl(["Discussing PROS 優點", "Discussing CONS 缺點"], [
+                ["One <b>advantage</b> is …", "One <b>disadvantage</b> is …"],
+                ["A key <b>benefit</b> of this is …", "The main <b>drawback</b> to this is …"],
+                ["One <b>upside</b> is …", "One <b>downside</b> is …"],
+                ["An / Another argument <b>in favor of</b> …", "An / Another argument <b>against</b> …"],
+            ]),
+            ex(
+                ["I'm in favor of turning the space into a retirement home. This would benefit elderly people who …", "我贊成把這個空間改成養老院，這能幫助那些…的長輩。"],
+                ["One advantage is that the space will bring people together.", "一個優點是這個空間會把人聚在一起。"],
+                ["The main drawback to this is the high cost.", "這件事的主要缺點是成本很高。"],
+            ),
+            h("YOUR TURN：廢棄學校空間怎麼用？"),
+            p("題目給的思考順序就是上面 4 步的簡化版：<br><b>What</b> can you do with the space?（有哪些可能用途）<br><b>Why</b> would this benefit your community?（對誰有好處、為什麼）<br><b>How</b> can the community best use the space?（需要什麼改變，例如重新粉刷、多種樹）"),
+            vocab("CS3"),
+            note("<b>常考字：</b>issue 議題、relevant 相關的、viewpoint 觀點、evidence 證據、informed decision 明智的決定、shortage 短缺、resilience 韌性、pros and cons 優缺點。"),
+        ],
+    },
+
     # ============================================================ 8A
     {
         "id": "s8a", "num": "8A", "unit": "8", "title": "Food preferences",

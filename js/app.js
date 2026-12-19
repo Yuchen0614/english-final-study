@@ -179,7 +179,7 @@
 
       '<div class="block-title"><span class="kicker">THREE ROUTES</span><h2>三條路，照順序走</h2><span class="rule"></span></div>' +
       '<div class="paths">' +
-        '<a class="path" href="#/learn/teacher"><span class="path-num">01</span><h3 class="path-h">讀教材</h3><p class="path-p">14 頁重點：16 組洩題選項、片語動詞分成「不可分／可分」、will 預測、第一條件句、字族表，全部附例句與陷阱。</p><span class="path-go">開始讀 →</span></a>' +
+        '<a class="path" href="#/learn/teacher"><span class="path-num">01</span><h3 class="path-h">讀教材</h3><p class="path-p">' + AE.sections.length + ' 頁重點：16 組洩題選項、片語動詞分成「不可分／可分」、will 預測、第一條件句、字族表、Critical Thinking，全部附例句與陷阱。</p><span class="path-go">開始讀 →</span></a>' +
         '<a class="path" href="#/quiz/star"><span class="path-num">02</span><h3 class="path-h">刷題</h3><p class="path-p">' + AE.quiz.length + ' 題選擇題（★ 老師洩題 ' + AE.quiz.filter(function (q) { return q.star; }).length + ' 題）。答錯馬上看中文解析，答錯的自動進錯題本。</p><span class="path-go">開始刷 →</span></a>' +
         '<a class="path" href="#/exam"><span class="path-num">03</span><h3 class="path-h">模考</h3><p class="path-p">40 題、計時 25 分鐘、交卷才對答案。題目從老師洩題＋兩個單元隨機抽，考前一定要做兩輪，錯的回去刷到零。</p><span class="path-go">進考場 →</span></a>' +
       '</div>' +
@@ -252,7 +252,7 @@
 
     V.innerHTML =
       '<div class="learn-wrap">' +
-        '<aside class="side"><p class="side-title">SYLLABUS · 14 LESSONS</p><nav class="side-list">' + side + '</nav></aside>' +
+        '<aside class="side"><p class="side-title">SYLLABUS · ' + AE.sections.length + ' LESSONS</p><nav class="side-list">' + side + '</nav></aside>' +
         '<article class="lesson">' +
           '<header class="lesson-head">' +
             '<div class="lesson-meta"><span class="lesson-num">' + esc(sec.num) + '</span>' +
@@ -339,7 +339,7 @@
   }
 
   function cardFilterFor(v) {
-    if (cardMode === 'u7') return /^7/.test(v.sec);
+    if (cardMode === 'u7') return /^7/.test(v.sec) || v.sec === 'CS3';
     if (cardMode === 'u8') return /^8/.test(v.sec);
     if (cardMode === 'star') return v.star;
     if (cardMode === 'weak') { var c = S.cards[v.id]; return !c || !c.seen || (c.box || 0) < 2; }

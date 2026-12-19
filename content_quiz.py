@@ -498,3 +498,23 @@ q("vocab", "both", "She is a reliable worker—she is very ___.", ["dependable",
 q("vocab", "both", "The city has become a popular tourist ___ thanks to its beautiful old town.", ["destination", "signature", "complaint", "replacement"], 0, "destination 目的地。")
 q("vocab", "both", "I don't want to ___ your time, so I'll keep this short.", ["consume", "expand", "resolve", "notify"], 0, "consume time = 佔用時間。")
 q("vocab", "both", "The new rules will have a big ___ on how much water people use.", ["impact", "profit", "permit", "access"], 0, "have a big impact on = 對…有很大的影響（impact 當名詞）。")
+
+# ================================================================
+# Career Skills 3：Critical Thinking（課本 109–112 頁）
+# ================================================================
+q("vocab", "7", "Which of these is NOT an aspect of critical thinking?", ["analyzing information", "asking questions", "memorizing facts", "evaluating ideas"], 2, "課本影片把 memorizing facts、reacting based on emotions、learning how to multitask 列為「不是」批判性思考。")
+q("vocab", "7", "The Socratic Method involves asking questions like ___.", ["'Why?' and 'What if?'", "'Who?' and 'When?'", "'Yes' or 'no?'", "'How much?' and 'How many?'"], 0, "蘇格拉底法用「Why?」「What if?」引導思考。")
+q("vocab", "7", "Asking 'what' questions helps you ___ information on the issue and decide what is relevant.", ["gather", "postpone", "memorize", "advertise"], 0, "第一步 Ask 'what' questions：to gather information on the issue。")
+q("vocab", "7", "Asking 'why' and 'how' questions helps you connect with the topic on a deeper, more ___ level.", ["personal", "temporary", "industrial", "formal"], 0, "第二步：on a deeper, more personal level。")
+q("vocab", "7", "When you explore solutions, you should ___.", ["break the problem into smaller parts", "ignore other people's viewpoints", "choose the first idea you hear", "memorize all the facts"], 0, "第三步：break the problem down into smaller parts; consider different viewpoints。")
+q("vocab", "7", "An ___ decision is based on logic, evidence, and a deeper understanding of the situation.", ["informed", "emotional", "ambitious", "temporary"], 0, "informed decision 明智的、有根據的決定。")
+q("vocab", "7", "One ___ of the idea is that it costs a lot of money.", ["upside", "downside", "benefit", "advantage"], 1, "缺點：One downside is …（也可說 One disadvantage is …）。")
+q("vocab", "7", "One ___ is that the space will bring people together.", ["upside", "drawback", "downside", "shortage"], 0, "優點：One upside / advantage / benefit is …。")
+q("vocab", "7", "The main ___ to this idea is the high cost.", ["drawback", "upside", "benefit", "advantage"], 0, "The main drawback to this is …（drawback to + N）。")
+q("vocab", "7", "Another argument ___ the plan is the noise it will create.", ["against", "in favor of", "for", "on"], 0, "argument against … 反對…的理由；argument in favor of … 支持…的理由。")
+q("vocab", "7", "Another argument ___ of the idea is that it is cheap.", ["in favor", "against", "on", "to"], 0, "in favor of 贊成、支持。")
+q("vocab", "7", "Imagine your city has a ___ of doctors. What questions would you ask?", ["shortage", "signature", "profit", "permit"], 0, "shortage 短缺；a shortage of doctors 醫生短缺。")
+q("vocab", "7", "Which of these is the FIRST step of the critical thinking model in the lesson?", ["Ask 'what' questions", "Make an informed decision", "Explore solutions", "Ask 'why' and 'how' questions"], 0, "順序：what → why/how → explore solutions → make an informed decision。")
+q("vocab", "7", "When you evaluate each person's idea in a group, you discuss the ___.", ["pros and cons", "signatures", "destinations", "emissions"], 0, "pros and cons 優缺點、利弊。")
+q("vocab", "7", "The unit footer lists problem-solving and ___ as key skills for this lesson.", ["resilience", "resistance", "reservation", "replacement"], 0, "resilience 韌性、復原力（課本頁尾）。")
+q("vocab", "7", "Critical thinkers ___ their opinions with evidence.", ["justify", "postpone", "consume", "demolish"], 0, "justify (v.) 為…提供理由；justify your opinion with evidence。")
